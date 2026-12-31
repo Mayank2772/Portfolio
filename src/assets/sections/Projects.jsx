@@ -26,9 +26,16 @@ const projects = [
   {
     title: "Interview.ai",
     description:
-      "An AI-powered interview preparation platform that helps users practice interviews based on their job role and experience. It also includes resume analysis to support personalized interview preparation.",
+      "An AI-powered interview preparation platform that generates personalized interview questions based on job roles, experience, and resumes. It includes coding practice, AI-based answer evaluation, performance reports, and interview history.",
     image: "/projects/InterviewAI.png",
-    tags: ["React.js", "AI API", "REST APIs"],
+    tags: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Redis",
+      "OpenRouter API",
+    ],
     link: "https://interview-ai-six-zeta.vercel.app",
     github: "https://github.com/Mayank2772/AI-Interview",
   },
