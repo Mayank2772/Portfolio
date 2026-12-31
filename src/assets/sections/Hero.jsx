@@ -6,14 +6,20 @@ import AnimatedBorderButton from "../components/AnimatedBorderButton";
 import Prism from "../components/Prism";
 
 const skills = [
+  "C++",
+  "Java",
+  "JavaScript",
+  "Data Structures & Algorithms",
+  "Spring Boot",
   "React",
-  "Tailwind CSS",
-  "Mongo DB",
   "Node.js",
+  "Express.js",
+  "REST APIs",
+  "SQL",
+  "PostgreSQL",
+  "MongoDB",
   "Git",
-  "Github",
-  "Machine Learning",
-  "Deep Learning",
+  "Docker",
 ];
 
 const Hero = () => {
@@ -127,7 +133,7 @@ const Hero = () => {
                       flex-shrink-0
                     "
                   />
-                  <span>Computer Science Student</span>
+                  <span>CS Student</span>
                 </div>
 
                 <div className="hidden sm:block w-px my-3 bg-white/10" />
@@ -146,7 +152,7 @@ const Hero = () => {
                   "
                 >
                   <span className="text-primary/60 text-base">⌘</span>
-                  <span>Full Stack Developer</span>
+                  <span>Aspiring Software Engineer</span>
                 </div>
 
                 <div className="hidden sm:block w-px my-3 bg-white/10" />
@@ -165,7 +171,7 @@ const Hero = () => {
                   "
                 >
                   <span className="text-primary/60">✦</span>
-                  <span>ML Explorer</span>
+                  <span>Backend Enthusiast</span>
                 </div>
               </div>
             </div>
@@ -184,10 +190,10 @@ const Hero = () => {
                   animation-delay-100
                 "
               >
-                Exploring{" "}
-                <span className="text-primary glow-text">the future</span>
+                Learning,{" "}
+                <span className="text-primary glow-text">building,</span>
                 <br />
-                through code
+                and solving problems
                 <br />
                 <span
                   className="
@@ -197,7 +203,7 @@ const Hero = () => {
                     text-white
                   "
                 >
-                  and Artificial Intelligence.
+                  through code.
                 </span>
               </h1>
 
@@ -212,9 +218,10 @@ const Hero = () => {
                   animation-delay-200
                 "
               >
-                Computer science student focused on building responsive MERN
-                stack applications and exploring AI-powered technologies through
-                real-world projects.
+                Computer Science student at Thapar University with an interest
+                in software engineering, backend development, and
+                problem-solving. I enjoy building applications and learning new
+                technologies through hands-on projects.
               </p>
             </div>
 
@@ -452,7 +459,7 @@ const Hero = () => {
               text-center
             "
           >
-            Technologies I work with
+            Skills & Technologies
           </p>
 
           <div className="relative overflow-hidden">
