@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "../assets/components/Button";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, ChevronRight, Menu, X } from "lucide-react";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -9,16 +9,12 @@ const navLinks = [
 ];
 
 const Navbar = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menu = useRef(null);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 40);
-
-      if (window.scrollY > 40) {
-        setIsMobileMenuOpen(false);
-      }
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -31,7 +27,7 @@ const Navbar = () => {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 768) {
-        setIsMobileMenuOpen(false);
+        menu.current?.close();
       }
     };
 
@@ -42,15 +38,13 @@ const Navbar = () => {
     };
   }, []);
 
-  const closeMobileMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
+  const closeMobileMenu = () => menu.current?.close();
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 px-5 sm:px-6 pt-5 sm:pt-6 transition-all duration-500 ${
         isScrolled
-          ? "opacity-0 -translate-y-8 pointer-events-none"
+          ? "max-md:bg-background/95 max-md:backdrop-blur-md max-md:!pt-1 max-md:pb-1 md:opacity-0 md:-translate-y-8 md:pointer-events-none"
           : "opacity-100 translate-y-0"
       }`}
     >
@@ -183,64 +177,48 @@ const Navbar = () => {
             transition-all
             duration-300
           "
-          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          aria-label={
-            isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
-          }
-          aria-expanded={isMobileMenuOpen}
+          onClick={(event) => {
+            const button = event.currentTarget.getBoundingClientRect();
+            menu.current.style.setProperty("--menu-top", `${button.bottom + 8}px`);
+            menu.current.showModal();
+          }}
+          aria-haspopup="dialog"
+          aria-controls="mobile-navigation"
+          aria-label="Open navigation menu"
         >
-          {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          <Menu size={22} />
         </button>
       </div>
 
-      {isMobileMenuOpen && (
-        <div className="md:hidden mt-3">
-          <div
-            className="
-              max-w-sm
-              ml-auto
-              rounded-2xl
-              border
-              border-white/10
-              bg-background/80
-              backdrop-blur-xl
-              shadow-[0_15px_50px_rgba(0,0,0,0.3)]
-              p-3
-              animate-fade-in
-            "
-          >
-            <div className="flex flex-col gap-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={closeMobileMenu}
-                  className="
-                    px-4
-                    py-3
-                    rounded-xl
-                    text-base
-                    font-medium
-                    text-white/70
-                    hover:text-primary
-                    hover:bg-primary/10
-                    transition-all
-                    duration-300
-                  "
-                >
-                  {link.label}
-                </a>
-              ))}
-
-              <div className="pt-3 mt-2 border-t border-white/10">
-                <a href="#contact" onClick={closeMobileMenu} className="block">
-                  <Button className="w-full">Contact Me</Button>
-                </a>
-              </div>
-            </div>
+      <dialog
+        ref={menu}
+        id="mobile-navigation"
+        aria-labelledby="menu-title"
+        className="mobile-nav-sheet"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMobileMenu();
+        }}
+      >
+        <div className="mobile-nav-inner">
+          <div className="flex items-center justify-between">
+            <h2 id="menu-title" className="font-serif italic text-3xl text-teal-100">Menu</h2>
+            <button type="button" aria-label="Close navigation menu" onClick={closeMobileMenu}
+              className="grid size-11 place-items-center rounded-full border border-white/15 text-white/85">
+              <X size={19} />
+            </button>
           </div>
+          <nav aria-label="Portfolio sections" className="mt-3">
+            {navLinks.map(({ href, label }) => (
+              <a key={href} href={href} onClick={closeMobileMenu} className="mobile-nav-link">
+                {label}<ChevronRight size={18} aria-hidden="true" />
+              </a>
+            ))}
+            <a href="#contact" onClick={closeMobileMenu} className="mobile-nav-contact">
+              Contact me <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          </nav>
         </div>
-      )}
+      </dialog>
     </header>
   );
 };

@@ -29,6 +29,116 @@
   }
 }
 @layer components{
+  .mobile-nav-sheet {
+    position: fixed;
+    --menu-gutter: 1.25rem;
+    inset: var(--menu-top) var(--menu-gutter) auto auto;
+    margin: 0;
+    width: min(calc(100% - 2 * var(--menu-gutter)), 320px);
+    max-height: calc(100dvh - var(--menu-top) - 12px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    transform-origin: top right;
+    overscroll-behavior: contain;
+    background: #101e22;
+    color: var(--color-foreground);
+    border: 1px solid #365353;
+    border-radius: 24px;
+    box-shadow: 0 14px 60px #0008;
+  }
+  @media (min-width: 40rem) {
+    .mobile-nav-sheet { --menu-gutter: 1.5rem; }
+  }
+  .mobile-nav-sheet::backdrop {
+    background: rgb(4 12 15 / 64%);
+    backdrop-filter: blur(5px);
+  }
+  html:has(.mobile-nav-sheet[open]) { overflow: hidden; }
+  .mobile-nav-inner {
+    padding: 16px 20px 20px;
+    background: radial-gradient(ellipse at top left, #1a393b, transparent 72%);
+  }
+  .mobile-nav-link, .mobile-nav-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    font-weight: 550;
+  }
+  .mobile-nav-link { border-top: 1px solid #365053; font-size: 18px; }
+  .mobile-nav-link svg { color: #84b4b1; }
+  .mobile-nav-link:is(:active, :focus-visible) { color: #9de7da; }
+  .mobile-nav-contact {
+    padding-inline: 16px;
+    margin-top: 8px;
+    min-height: 48px;
+    border-radius: 12px;
+    background: #99e3d5;
+    color: #102726;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-nav-sheet[open] { animation: menu-drop .18s ease-out; }
+    @keyframes menu-drop {
+      from { opacity: 0; transform: translateY(-8px) scale(.98); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+  .mobile-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(104px, 30vw, 132px);
+    align-items: center;
+    column-gap: 12px;
+    padding: 6px 10px 0 0;
+  }
+  .mobile-profile-name {
+    color: #f5f5ee;
+    font-size: clamp(2.7rem, 13.5vw, 5rem);
+    font-weight: 650;
+    letter-spacing: -.065em;
+    line-height: .91;
+  }
+  .mobile-profile-name em {
+    display: block;
+    padding-left: .42em;
+    font-family: Georgia, serif;
+    font-weight: 400;
+    color: #8ce5d8;
+  }
+  .mobile-profile-photo {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 4 / 5;
+    border-radius: 60% 60% 4px 4px / 48% 48% 4px 4px;
+    box-shadow: 3px -3px #10282a, 4px -4px #71cbbd, 0 0 32px 5px rgb(32 178 166 / 25%);
+  }
+  .mobile-profile-crop {
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  /* The rear arc passes behind the portrait; the front arc crosses the shoulders. */
+  .mobile-profile-photo::before, .mobile-profile-photo::after {
+    content: "";
+    position: absolute;
+    inset: auto -9% 8%;
+    height: 22%;
+    border: 1px solid #83ddd1;
+    border-radius: 50%;
+    transform: rotate(-14deg);
+    pointer-events: none;
+  }
+  .mobile-profile-photo::before { z-index: -1; }
+  .mobile-profile-photo::after {
+    border-color: transparent transparent #a8f4e8;
+  }
+  .mobile-profile-role {
+    margin-top: 10px;
+    line-height: 1.35;
+    text-wrap: balance;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .035em;
+    color: #c8ece6;
+  }
   .glass{
     background-color: color-mix(in srgb, var(--color-surface) 50%, transparent);
     backdrop-filter: blur(16px);

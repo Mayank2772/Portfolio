@@ -28,7 +28,7 @@ const Hero = () => {
       id="home"
       className="
         relative
-        min-h-screen
+        md:min-h-screen
         overflow-hidden
         bg-background
       "
@@ -76,23 +76,47 @@ const Hero = () => {
           z-10
           container
           mx-auto
-          px-6
-          pt-32
-          pb-16
+          px-5
+          sm:px-6
+          pt-24
+          sm:pt-32
+          pb-12
+          sm:pb-16
         "
       >
         <div
           className="
             grid
             lg:grid-cols-[1.05fr_0.95fr]
-            gap-12
+            gap-10
+            md:gap-14
             lg:gap-16
             items-center
-            min-h-[calc(100vh-150px)]
+            md:min-h-[calc(100svh-112px)]
+            lg:min-h-[calc(100vh-150px)]
           "
         >
-          <div className="space-y-8">
-            <div className="animate-fade-in">
+          <div className="space-y-5 md:space-y-8">
+            <div className="mobile-profile md:hidden">
+              <div>
+                <h1 className="mobile-profile-name">
+                  Mayank <em>Garg</em>
+                </h1>
+                <p className="mobile-profile-role">Aspiring software engineer</p>
+              </div>
+              <div className="mobile-profile-photo">
+                <div className="mobile-profile-crop">
+                  <img
+                    src="/profile-mobile.webp"
+                    alt="Mayank Garg"
+                    width="480"
+                    height="480"
+                    className="size-full origin-[50%_14%] scale-[1.45] object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="hidden md:block animate-fade-in">
               <div
                 className="
                   inline-flex
@@ -100,7 +124,9 @@ const Hero = () => {
                   sm:flex-row
                   items-stretch
                   sm:items-center
-                  rounded-3xl
+                  w-full
+                  sm:w-auto
+                  rounded-2xl
                   sm:rounded-full
                   glass
                   border
@@ -116,8 +142,10 @@ const Hero = () => {
                     flex
                     items-center
                     gap-3
-                    px-5
-                    py-3
+                    px-4
+                    py-2.5
+                    sm:px-5
+                    sm:py-3
                     text-sm
                     text-primary
                     whitespace-nowrap
@@ -144,8 +172,10 @@ const Hero = () => {
                     flex
                     items-center
                     gap-3
-                    px-5
-                    py-3
+                    px-4
+                    py-2.5
+                    sm:px-5
+                    sm:py-3
                     text-sm
                     text-primary
                     whitespace-nowrap
@@ -163,8 +193,10 @@ const Hero = () => {
                     flex
                     items-center
                     gap-3
-                    px-5
-                    py-3
+                    px-4
+                    py-2.5
+                    sm:px-5
+                    sm:py-3
                     text-sm
                     text-primary
                     whitespace-nowrap
@@ -179,12 +211,14 @@ const Hero = () => {
             <div className="space-y-3">
               <h1
                 className="
-                  text-5xl
+                  hidden md:block
+                  text-[clamp(2.3rem,10.7vw,2.85rem)]
+                  sm:text-5xl
                   md:text-6xl
                   lg:text-7xl
                   xl:text-[5.2rem]
                   font-bold
-                  leading-[0.98]
+                  leading-[1.02]
                   tracking-tight
                   animate-fade-in
                   animation-delay-100
@@ -209,7 +243,9 @@ const Hero = () => {
 
               <p
                 className="
-                  text-lg
+                  hidden md:block
+                  text-base
+                  sm:text-lg
                   text-muted-foreground
                   max-w-xl
                   leading-relaxed
@@ -223,26 +259,31 @@ const Hero = () => {
                 problem-solving. I enjoy building applications and learning new
                 technologies through hands-on projects.
               </p>
+              <p className="md:hidden max-w-sm text-base leading-relaxed text-white/75">
+                I study computer science at Thapar University and build backend systems and web apps.
+              </p>
             </div>
 
             <div
               className="
                 flex
-                flex-wrap
-                gap-4
+                flex-col
+                sm:flex-row
+                gap-3
+                sm:gap-4
                 animate-fade-in
                 animation-delay-300
               "
             >
-              <a href="#contact">
-                <Button size="lg">
+              <a href="#contact" className="w-full sm:w-auto">
+                <Button size="lg" className="w-full sm:w-auto">
                   Contact Me
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </a>
 
-              <a href="/Mayank_Garg-Resume.pdf" download>
-                <AnimatedBorderButton>
+              <a href="/Mayank_Garg-Resume.pdf" download className="w-full sm:w-auto">
+                <AnimatedBorderButton className="w-full sm:w-auto">
                   <Download className="w-5 h-5" />
                   Download CV
                 </AnimatedBorderButton>
@@ -253,7 +294,8 @@ const Hero = () => {
               className="
                 flex
                 items-center
-                gap-4
+                gap-3
+                sm:gap-4
                 animate-fade-in
                 animation-delay-400
               "
@@ -317,7 +359,7 @@ const Hero = () => {
           <div
             className="
               relative
-              flex
+              hidden md:flex
               justify-center
               lg:justify-end
               animate-fade-in
@@ -340,7 +382,8 @@ const Hero = () => {
               className="
                 relative
                 w-full
-                max-w-md
+                max-w-[18rem]
+                sm:max-w-md
               "
             >
               <div
@@ -386,8 +429,10 @@ const Hero = () => {
               <div
                 className="
                   absolute
-                  -top-5
-                  -left-5
+                  -top-4
+                  -left-3
+                  sm:-top-5
+                  sm:-left-5
                   glass
                   rounded-2xl
                   px-4
@@ -407,8 +452,10 @@ const Hero = () => {
               <div
                 className="
                   absolute
-                  -bottom-5
-                  -right-5
+                  -bottom-4
+                  -right-3
+                  sm:-bottom-5
+                  sm:-right-5
                   glass
                   rounded-2xl
                   px-4
@@ -443,8 +490,10 @@ const Hero = () => {
 
         <div
           className="
-            mt-16
-            pt-8
+            mt-14
+            sm:mt-16
+            pt-6
+            sm:pt-8
             border-t
             border-white/10
             animate-fade-in
@@ -455,7 +504,8 @@ const Hero = () => {
             className="
               text-sm
               text-muted-foreground
-              mb-6
+              mb-4
+              sm:mb-6
               text-center
             "
           >

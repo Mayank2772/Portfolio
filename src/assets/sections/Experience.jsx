@@ -1,67 +1,20 @@
 import React from "react";
 
-const experiences = [
-  {
-    period: "Present",
-    role: "B.E. Computer Science & Engineering",
-    company: "Thapar Institute of Engineering & Technology",
-    description:
-      "Currently pursuing my undergraduate degree in Computer Science and Engineering. Alongside academics, I focus on Data Structures and Algorithms, core computer science subjects, and software development.",
-    technologies: ["C++", "Java", "DSA", "OOP", "DBMS"],
-    current: true,
-  },
-
-  {
-    period: "2026",
-    role: "Backend Development",
-    company: "Personal Projects & Learning",
-    description:
-      "Developed an interest in backend engineering while working with Java and Spring Boot. Built Gatekeeper, a multi-tenant API gateway, and gained hands-on exposure to microservices, caching, event-driven communication, and application deployment.",
-    technologies: [
-      "Java",
-      "Spring Boot",
-      "PostgreSQL",
-      "Redis",
-      "Kafka",
-      "Docker",
-    ],
-    current: false,
-  },
-
-  {
-    period: "2024 – 2025",
-    role: "Full Stack Development & ML Exploration",
-    company: "Personal & Academic Projects",
-    description:
-      "Worked on web development projects using the MERN stack and explored machine learning and computer vision through practical projects. These experiences helped me understand how different technologies can be used to solve problems.",
-    technologies: ["React.js", "Node.js", "MongoDB", "Python", "Scikit-learn"],
-    current: false,
-  },
-
-  {
-    period: "Earlier Education",
-    role: "Diploma in Computer Science",
-    company: "Thapar Polytechnic College",
-    description:
-      "Started my journey in computer science by learning programming, databases, and software development fundamentals. Working on small projects during my diploma helped me develop an interest in building software.",
-    technologies: ["Programming", "SQL", "Web Development", "Problem Solving"],
-    current: false,
-  },
-];
+import { experiences } from "../experiences";
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-32 relative overflow-hidden">
+    <section id="experience" className="py-20 md:py-32 relative overflow-hidden">
       <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl translate-y-1/2" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-5 sm:px-6 relative z-10">
         {/* Section header */}
         <div className="max-w-3xl mb-16">
           <span className="text-secondary-foreground text-sm font-medium tracking-wider animate-fade-in uppercase">
             My Journey
           </span>
 
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-5 md:mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
             Learning and growing
             <span className="font-serif italic font-normal text-white">
               {" "}
@@ -78,14 +31,14 @@ const Experience = () => {
 
         {/* Timeline */}
         <div className="relative">
-          <div className="timeline-glow absolute left-0 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(32,178,166,0.8)]" />
+          <div className="timeline-glow absolute left-1 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/70 via-primary/30 to-transparent md:-translate-x-1/2 shadow-[0_0_25px_rgba(32,178,166,0.8)]" />
 
           {/* Experience Items */}
           <div className="space-y-2">
             {experiences.map((exp, idx) => (
               <div
                 key={idx}
-                className="relative grid md:grid-cols-2 gap-8 animate-fade-in"
+                className="relative grid md:grid-cols-2 gap-5 md:gap-8 animate-fade-in"
                 style={{ animationDelay: `${(idx + 1) * 150}ms` }}
               >
                 {/* Timeline dot */}
@@ -104,7 +57,7 @@ const Experience = () => {
                   }`}
                 >
                   <div
-                    className={`glass p-6 rounded-2xl border border-primary/30 hover:border-primary/60 transition-all duration-500`}
+                    className={`glass p-5 md:p-6 rounded-2xl border border-primary/30 hover:border-primary/60 transition-all duration-500`}
                   >
                     <span className="text-sm text-primary font-medium">
                       {exp.period}
